@@ -1,7 +1,7 @@
 /**
- * Chinese model-facing text rendering for session-memory results. Every
+ * Chinese model-facing text rendering for bodhi-eye results. Every
  * result is bounded by explicit character budgets from resolved configuration.
- * @module @trisetide/session-memory/format
+ * @module @trisetide/bodhi-eye/format
  */
 import { type SessionPage, type TurnBlock } from './pages.ts';
 import type { StoredSummary } from './state.ts';

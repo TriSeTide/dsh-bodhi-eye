@@ -2,7 +2,7 @@
  * Session-memory Host service: workspace/group authorization, page directory
  * and summary queue, Chinese read/search/list operations, and compaction
  * directory construction for the system prompt.
- * @module @trisetide/session-memory/service
+ * @module @trisetide/bodhi-eye/service
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -133,11 +133,11 @@ export class SessionMemoryService {
     await this.store.ready
     this.slot = bindSessionPagesModel(this.ctx)
     for (const tool of defineSessionMemoryTools(this)) {
-      this.ctx.effect(() => this.ctx.tools.register(tool), 'session-memory.tool:' + tool.name)
+      this.ctx.effect(() => this.ctx.tools.register(tool), 'bodhi-eye.tool:' + tool.name)
     }
     this.ctx.effect(() => () => {
       this.dispose()
-    }, 'session-memory.lifetime')
+    }, 'bodhi-eye.lifetime')
     this.ctx.on('session/event', (session, event) => {
       this.onSessionEvent(String(session.id), event)
     })
@@ -156,7 +156,7 @@ export class SessionMemoryService {
         scope.effect(() => {
           const result = port.registerToolName!(toolId, nameZh)
           return typeof result === 'function' ? result as () => void : () => undefined
-        }, 'session-memory.tool-name:' + toolId)
+        }, 'bodhi-eye.tool-name:' + toolId)
       }
     })
   }
@@ -179,7 +179,7 @@ export class SessionMemoryService {
   }
 
   private warn(message: string): void {
-    try { this.ctx.logger.warn('session-memory: ' + message) } catch { /* diagnostics only */ }
+    try { this.ctx.logger.warn('bodhi-eye: ' + message) } catch { /* diagnostics only */ }
   }
 
   private wakeWaiters(): void {

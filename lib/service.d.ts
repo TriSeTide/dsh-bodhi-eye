@@ -2,7 +2,7 @@
  * Session-memory Host service: workspace/group authorization, page directory
  * and summary queue, Chinese read/search/list operations, and compaction
  * directory construction for the system prompt.
- * @module @trisetide/session-memory/service
+ * @module @trisetide/bodhi-eye/service
  */
 import type { Context } from '@deepseek-ai/cordis';
 import { type ToolDefinition, type ToolRunContext } from '@deepseek-ai/dsh-tools';

@@ -1,7 +1,7 @@
 /**
  * Auxiliary-LLM page summarizer using the official auxiliary model slot and
  * the LLM service. Failures throw; the service turns them into marked previews.
- * @module @trisetide/session-memory/summery
+ * @module @trisetide/bodhi-eye/summery
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -16,10 +16,10 @@ import { pageContentForSummary, type SessionPage } from './pages.ts'
 
 declare module '@deepseek-ai/dsh-llm/types' {
   interface LlmRequestPurposeMap {
-    'session-pages': true
+    'bodhi-eye-pages': true
   }
   interface MessageSourceMap {
-    'dsh-session-memory': { kind: 'dsh-session-memory' } & ContextFormed
+    'dsh-bodhi-eye': { kind: 'dsh-bodhi-eye' } & ContextFormed
   }
 }
 
@@ -43,13 +43,13 @@ export interface PageSummaryRequest {
 }
 
 /**
- * Declare the session-pages auxiliary task for this plugin lifetime.
- * @param ctx - session-memory plugin context.
+ * Declare the bodhi-eye-pages auxiliary task for this plugin lifetime.
+ * @param ctx - bodhi-eye plugin context.
  * @returns the slot handle passed to every page summary request.
  */
 export function bindSessionPagesModel(ctx: Context): AuxiliarySlot {
   return AuxiliaryModel.bindSlot(ctx, {
-    id: 'session-pages',
+    id: 'bodhi-eye-pages',
     defaultModel: 'auxiliary',
     defaultEffort: 'lowest',
     notice: 'sessionLog',
@@ -82,8 +82,8 @@ function normalizeSummaryText(text: string, maxChars: number): string {
 /**
  * Request one page summary through the selected auxiliary model.
  * @param ctx - context exposing the registered LLM service.
- * @param slot - bound session-pages auxiliary slot.
- * @param config - resolved session-memory configuration.
+ * @param slot - bound bodhi-eye-pages auxiliary slot.
+ * @param config - resolved bodhi-eye configuration.
  * @param request - target session, page snapshot, and cancellation.
  * @returns the summary text and exact model route.
  * @throws when input bounds, route preparation, the deadline, or an operational finish failure occurs.
@@ -98,7 +98,7 @@ export async function summarisePage(
   const content = pageContentForSummary(request.sessionTitle, request.page, config.summaryInputChars)
   const messages: Message[] = [createUserMessage({
     content: [{ type: 'text', text: content }],
-    source: { kind: 'dsh-session-memory' },
+    source: { kind: 'dsh-bodhi-eye' },
   })]
   using callDeadline = deadline(request.signal, config.summaryTimeoutMs, SESSION_MEMORY_SUMMARY_TIMEOUT_CODE)
   const { route, configure } = await slot.resolve(undefined, callDeadline.signal)
@@ -108,7 +108,7 @@ export async function summarisePage(
     messages,
     system: summarySystemPrompt(config.maxSummaryChars),
     sessionId: request.sessionId,
-    purpose: 'session-pages',
+    purpose: 'bodhi-eye-pages',
     signal: callDeadline.signal,
   }
   const assembler = new BlockAssembler()
@@ -119,9 +119,9 @@ export async function summarisePage(
   callDeadline.signal.throwIfAborted()
   const finish = assembler.finish
   if (finish.kind !== 'stop') {
-    throw new Error('session-memory: summary request did not finish with text (' + finish.kind + ')')
+    throw new Error('bodhi-eye: summary request did not finish with text (' + finish.kind + ')')
   }
   const summary = normalizeSummaryText(extractSummaryText(assembler.blocks()), config.maxSummaryChars)
-  if (summary.length === 0) throw new Error('session-memory: summary model produced no text')
+  if (summary.length === 0) throw new Error('bodhi-eye: summary model produced no text')
   return { summary, model: route.provider + '/' + route.model }
 }

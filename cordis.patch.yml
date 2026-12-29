@@ -1,8 +1,8 @@
-# session-memory: one Host-only plugin row and its auxiliary-model preference row.
+# bodhi-eye: one Host-only plugin row and its auxiliary-model preference row.
 - insert:
-    - id: elysia-session-memory
-      name: '@trisetide/session-memory'
+    - id: elysia-bodhi-eye
+      name: '@trisetide/bodhi-eye'
       config:
-        stateDir: !!js dshHomePath('session-memory')
-    - id: auxiliary-model-session-pages
+        stateDir: !!js dshHomePath('bodhi-eye')
+    - id: auxiliary-model-bodhi-eye-pages
       name: '@deepseek-ai/dsh-auxiliary-model/slot'

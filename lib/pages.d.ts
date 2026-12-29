@@ -1,7 +1,7 @@
 /**
  * Pure session-log page model: turn grouping, page splitting, content hashing,
  * preview/summary input text, and page-level search helpers.
- * @module @trisetide/session-memory/pages
+ * @module @trisetide/bodhi-eye/pages
  */
 import type { SessionEvent } from '@deepseek-ai/dsh-session';
 /** Extractable visible message block kinds. */

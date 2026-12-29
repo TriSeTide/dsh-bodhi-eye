@@ -1,8 +1,10 @@
-# session-memory
+# bodhi-eye · Bodhi Eye
+
+> **A paginated session-memory plugin for DSH**: turns a session's complete raw conversation log into a paginated page directory, per-page summaries, readable page/turn recall, page-grouped search, and authorized cross-session reads.
 
 ## What this plugin is
 
-`@trisetide/session-memory` is a read-only ElyH/DSH Host plugin that turns a session's complete raw conversation log into a paginated page directory with per-page summaries. Models can read the original text by page or turn, search grouped by page, and (when authorized) read other sessions. It is the Session layer of three memory layers: the fixed layer is system prompt/AGENTS.md, and the external long-term layer is a Wiki such as `vicissitude-plume`.
+`@trisetide/bodhi-eye` (display name **Elysium/Bodhi-Eye**, Chinese name 「善法之瞳」, plugin id `bodhi-eye`) is a read-only ElyH/DSH Host plugin that turns a session's complete raw conversation log into a paginated page directory with per-page summaries. Models can read the original text by page or turn, search grouped by page, and (when authorized) read other sessions. It is the Session layer of three memory layers: the fixed layer is system prompt/AGENTS.md, and the external long-term layer is a Wiki such as `vicissitude-plume`.
 
 ## Use cases
 
@@ -29,13 +31,13 @@
 
 ### System prompt sections
 
-- Each live Agent gets a fixed Chinese guidance section (`session-memory:guide`) explaining when to use `session_recall`.
-- When compaction ends without error (`compaction/end`), the `session-memory:directory` section receives one snapshot directory of this session before compaction (page number, turn range, summary); ordinary later turns do not refresh it again.
+- Each live Agent gets a fixed Chinese guidance section (`bodhi-eye:guide`) explaining when to use `session_recall`.
+- When compaction ends without error (`compaction/end`), the `bodhi-eye:directory` section receives one snapshot directory of this session before compaction (page number, turn range, summary); ordinary later turns do not refresh it again.
 
 ### Pages and summaries
 
 - A page holds consecutive turns; default budgets are 8 turns or about 4000 characters (configurable); the last page is the open current page.
-- Each summary is 1–3 Chinese sentences (default at most 220 characters) produced through the official auxiliary slot `session-pages` (preference row `auxiliary-model-session-pages`) and cached by the page-content SHA-256 hash in `<stateDir>/summaries.json`; changed content invalidates it.
+- Each summary is 1–3 Chinese sentences (default at most 220 characters) produced through the official auxiliary slot `bodhi-eye-pages` (preference row `auxiliary-model-bodhi-eye-pages`) and cached by the page-content SHA-256 hash in `<stateDir>/summaries.json`; changed content invalidates it.
 - Summary records (hash, summary, model name, update time) remain inspectable in the state file; nothing is written back into the Session log.
 
 ## Requirements
@@ -47,16 +49,16 @@
 ## Installation
 
 ```sh
-pnpm add @trisetide/session-memory@0.1.0 --save-exact
+pnpm add @trisetide/bodhi-eye@0.1.0 --save-exact
 ```
 
-Add the package to the profile's `dependencies` and `dsh.profile.bundles`. Its `cordis.patch.yml` inserts two rows: `elysia-session-memory` (the Host plugin) and `auxiliary-model-session-pages` (the model preference row for page summaries). Remove both together.
+Add the package to the profile's `dependencies` and `dsh.profile.bundles`. Its `cordis.patch.yml` inserts two rows: `elysia-bodhi-eye` (the Host plugin) and `auxiliary-model-bodhi-eye-pages` (the model preference row for page summaries). Remove both together.
 
 ## Configuration
 
 | Field | Default | Meaning |
 |---|---|---|
-| `stateDir` | required | Plugin state directory; the bundle uses `!!js dshHomePath('session-memory')`. |
+| `stateDir` | required | Plugin state directory; the bundle uses `!!js dshHomePath('bodhi-eye')`. |
 | `turnsPerPage` | `8` | Turns per page (2–64). |
 | `pageChars` | `4000` | Character budget per page (200–60000). |
 | `directoryPageSize` | `30` | Maximum pages shown per directory call. |
@@ -70,7 +72,7 @@ Add the package to the profile's `dependencies` and `dsh.profile.bundles`. Its `
 | `compactionDirectoryMaxChars` | `2400` | Maximum characters of the compaction directory prompt section. |
 | `maxListSessions` | `20` | Page-size ceiling of `session_memory_list`. |
 
-The summary model can be overridden in model settings through the preference row `auxiliary-model-session-pages` (task id `session-pages`); by default it follows the shared auxiliary model.
+The summary model can be overridden in model settings through the preference row `auxiliary-model-bodhi-eye-pages` (task id `bodhi-eye-pages`); by default it follows the shared auxiliary model.
 
 ## Usage
 
@@ -88,7 +90,7 @@ The summary model can be overridden in model settings through the preference row
 ## Development
 
 ```sh
-cd session-memory
+cd bodhi-eye
 pnpm run typecheck
 pnpm test
 pnpm run build

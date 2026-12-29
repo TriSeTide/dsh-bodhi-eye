@@ -1,9 +1,9 @@
 /**
- * Host entry of @trisetide/session-memory: a read-only Chinese session-memory
+ * Host entry of @trisetide/bodhi-eye: a read-only Chinese bodhi-eye
  * plugin with paginated session directory, per-page summaries, readable page/turn
  * recall, page-grouped search, authorized session listing, and a post-compaction
  * session directory system prompt section.
- * @module @trisetide/session-memory
+ * @module @trisetide/bodhi-eye
  */
 
 import type { Context } from '@deepseek-ai/cordis'
@@ -11,7 +11,7 @@ import { resolveConfig, type Config } from './config.ts'
 import { SessionMemoryService } from './service.ts'
 
 /** Cordis plugin name. */
-export const name = 'session-memory'
+export const name = 'bodhi-eye'
 
 /** Prerequisite host services. Optional daybreakSentinel/sessionSearch/auxiliaryModel are read lazily. */
 export const inject = ['tools', 'systemPrompt', 'sessionQuery']

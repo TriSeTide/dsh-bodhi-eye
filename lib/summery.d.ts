@@ -1,7 +1,7 @@
 /**
  * Auxiliary-LLM page summarizer using the official auxiliary model slot and
  * the LLM service. Failures throw; the service turns them into marked previews.
- * @module @trisetide/session-memory/summery
+ * @module @trisetide/bodhi-eye/summery
  */
 import type { Context } from '@deepseek-ai/cordis';
 import { type AuxiliarySlot } from '@deepseek-ai/dsh-auxiliary-model';
@@ -11,11 +11,11 @@ import type { ResolvedConfig } from './config.ts';
 import { type SessionPage } from './pages.ts';
 declare module '@deepseek-ai/dsh-llm/types' {
     interface LlmRequestPurposeMap {
-        'session-pages': true;
+        'bodhi-eye-pages': true;
     }
     interface MessageSourceMap {
-        'dsh-session-memory': {
-            kind: 'dsh-session-memory';
+        'dsh-bodhi-eye': {
+            kind: 'dsh-bodhi-eye';
         } & ContextFormed;
     }
 }
@@ -36,16 +36,16 @@ export interface PageSummaryRequest {
     readonly signal: AbortSignal;
 }
 /**
- * Declare the session-pages auxiliary task for this plugin lifetime.
- * @param ctx - session-memory plugin context.
+ * Declare the bodhi-eye-pages auxiliary task for this plugin lifetime.
+ * @param ctx - bodhi-eye plugin context.
  * @returns the slot handle passed to every page summary request.
  */
 export declare function bindSessionPagesModel(ctx: Context): AuxiliarySlot;
 /**
  * Request one page summary through the selected auxiliary model.
  * @param ctx - context exposing the registered LLM service.
- * @param slot - bound session-pages auxiliary slot.
- * @param config - resolved session-memory configuration.
+ * @param slot - bound bodhi-eye-pages auxiliary slot.
+ * @param config - resolved bodhi-eye configuration.
  * @param request - target session, page snapshot, and cancellation.
  * @returns the summary text and exact model route.
  * @throws when input bounds, route preparation, the deadline, or an operational finish failure occurs.

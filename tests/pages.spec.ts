@@ -112,7 +112,7 @@ describe('page summariser', () => {
     })
     expect(response.summary).toBe('这是一段模型写的摘要')
     expect(response.model).toBe('mock/mock-model')
-    expect(seenPurpose).toBe('session-pages')
+    expect(seenPurpose).toBe('bodhi-eye-pages')
     expect(seenInput).toContain('第一问')
     expect(seenInput).toContain('第二问')
     expect(seenInput).not.toContain('巨大结果')

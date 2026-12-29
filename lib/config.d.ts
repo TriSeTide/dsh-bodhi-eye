@@ -1,9 +1,9 @@
 /**
- * Validated plugin configuration and defaults for session-memory.
- * @module @trisetide/session-memory/config
+ * Validated plugin configuration and defaults for bodhi-eye.
+ * @module @trisetide/bodhi-eye/config
  */
 import z from '@deepseek-ai/schemastery';
-/** Host configuration of the session-memory bundle row. */
+/** Host configuration of the bodhi-eye bundle row. */
 export interface Config {
     /** Absolute plugin state directory under the harness home. */
     readonly stateDir: string;

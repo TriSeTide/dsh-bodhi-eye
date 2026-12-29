@@ -1,4 +1,4 @@
-# session-memory publish workflow (host-only: no pnpm run bundle).
+# bodhi-eye publish workflow (host-only: no pnpm run bundle).
 name: publish
 
 on:

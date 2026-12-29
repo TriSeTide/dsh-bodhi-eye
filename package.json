@@ -1,7 +1,7 @@
 {
-  "name": "@trisetide/session-memory",
+  "name": "@trisetide/bodhi-eye",
   "version": "0.1.0",
-  "description": "Session memory for DSH: paginated conversation directory, per-page summaries, readable page/turn recall and cross-session search within cwd or ElyH session groups",
+  "description": "Elysium/Bodhi-Eye (善法之瞳) — session memory for DSH: paginated conversation directory, per-page summaries, readable page/turn recall and authorized cross-session search",
   "license": "MIT",
   "type": "module",
   "main": "./lib/index.js",
@@ -83,7 +83,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TriSeTide/dsh-session-memory.git"
+    "url": "git+https://github.com/TriSeTide/dsh-bodhi-eye.git"
   },
-  "homepage": "https://github.com/TriSeTide/dsh-session-memory#readme"
+  "homepage": "https://github.com/TriSeTide/dsh-bodhi-eye#readme"
 }

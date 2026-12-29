@@ -1,7 +1,7 @@
 /**
  * Per-plugin summary cache: one JSON document keyed by session and page-content
  * hash, with serialized atomic writes. It never writes into Session logs.
- * @module @trisetide/session-memory/state
+ * @module @trisetide/bodhi-eye/state
  */
 
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'

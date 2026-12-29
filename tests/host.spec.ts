@@ -53,11 +53,11 @@ afterEach(async () => {
 
 class FakeQuery extends SessionQueryEngine {
   override searchSessions(): Promise<never> {
-    return Promise.reject(new Error('the session-memory tools read through readSession/filterSessions'))
+    return Promise.reject(new Error('the bodhi-eye tools read through readSession/filterSessions'))
   }
 
   override searchEvents(): Promise<never> {
-    return Promise.reject(new Error('the session-memory tools read through readSession/filterSessions'))
+    return Promise.reject(new Error('the bodhi-eye tools read through readSession/filterSessions'))
   }
 }
 
@@ -228,7 +228,7 @@ async function waitFor(check: () => boolean | Promise<boolean>, timeoutMs = 4000
   }
 }
 
-describe('session-memory registration and schemas', () => {
+describe('bodhi-eye registration and schemas', () => {
   it('registers two Chinese read-only tools, keeps schemas stable, and disposes them', async () => {
     const mounted = await mount()
     const names = mounted.ctx.tools.getAll().map(schema => schema.name)

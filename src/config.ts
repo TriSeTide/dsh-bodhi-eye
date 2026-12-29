@@ -1,11 +1,11 @@
 /**
- * Validated plugin configuration and defaults for session-memory.
- * @module @trisetide/session-memory/config
+ * Validated plugin configuration and defaults for bodhi-eye.
+ * @module @trisetide/bodhi-eye/config
  */
 
 import z from '@deepseek-ai/schemastery'
 
-/** Host configuration of the session-memory bundle row. */
+/** Host configuration of the bodhi-eye bundle row. */
 export interface Config {
   /** Absolute plugin state directory under the harness home. */
   readonly stateDir: string
@@ -72,7 +72,7 @@ export interface ResolvedConfig {
 function integerIn(name: string, value: unknown, fallback: number, min: number, max: number): number {
   const resolved = value === undefined ? fallback : value
   if (typeof resolved !== 'number' || !Number.isInteger(resolved) || resolved < min || resolved > max) {
-    throw new TypeError(`session-memory: ${name} must be an integer between ${String(min)} and ${String(max)}`)
+    throw new TypeError(`bodhi-eye: ${name} must be an integer between ${String(min)} and ${String(max)}`)
   }
   return resolved
 }
@@ -85,7 +85,7 @@ function integerIn(name: string, value: unknown, fallback: number, min: number, 
 export function resolveConfig(config: Config): ResolvedConfig {
   const raw = (config ?? {}) as Config
   if (typeof raw.stateDir !== 'string' || raw.stateDir.trim() === '') {
-    throw new TypeError('session-memory: stateDir must be a non-empty absolute directory')
+    throw new TypeError('bodhi-eye: stateDir must be a non-empty absolute directory')
   }
   return {
     stateDir: raw.stateDir,
