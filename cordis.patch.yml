@@ -1,0 +1,8 @@
+# session-memory: one Host-only plugin row and its auxiliary-model preference row.
+- insert:
+    - id: elysia-session-memory
+      name: '@trisetide/session-memory'
+      config:
+        stateDir: !!js dshHomePath('session-memory')
+    - id: auxiliary-model-session-pages
+      name: '@deepseek-ai/dsh-auxiliary-model/slot'

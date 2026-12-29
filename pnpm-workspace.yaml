@@ -1,0 +1,12 @@
+# Single-package project: this plugin consumes published @deepseek-ai/dsh-* packages.
+packages:
+  - .
+
+nodeLinker: hoisted
+autoInstallPeers: true
+onlyBuiltDependencies: []
+allowBuilds:
+  '@deepseek-ai/dsh-subprocess-local': true
+  koffi: false
+  node-pty: false
+  protobufjs: false
