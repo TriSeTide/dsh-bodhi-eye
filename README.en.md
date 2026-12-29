@@ -1,6 +1,6 @@
 # bodhi-eye · Bodhi Eye
 
-> **A paginated session-memory plugin for DSH**: turns a session's complete raw conversation log into a paginated page directory, per-page summaries, readable page/turn recall, page-grouped search, and authorized cross-session reads.
+> **A paginated session memory plugin for DSH**: turns a session's complete raw conversation log into a paginated page directory, per-page summaries, readable page/turn recall, page-grouped search, and authorized cross-session reads.
 
 ## What this plugin is
 
