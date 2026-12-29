@@ -226,4 +226,3 @@ export function formatSessionList(
   out.push('读取某个会话：session_recall action="directory"（或 read/search）并填 session_id=上面的 id；不填 session_id 即当前会话。')
   return out.join('\n')
 }
-
